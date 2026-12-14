@@ -485,7 +485,7 @@
                             <div class="flex items-center gap-3.5 mb-3.5">
                                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border editorial-divider flex items-center justify-center shrink-0 overflow-hidden" id="promoAvatarNika"></div>
                                 <div class="min-w-0">
-                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md editorial-card text-sec">3 глави • Робототехніка і дизайн</span>
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md editorial-card text-sec">4 глави • Робототехніка, архітектура і дизайн</span>
                                     <h3 id="cardTitle-nika" class="font-editorial font-bold text-2xl text-main mt-1">Ніка</h3>
                                     <p class="text-xs text-mut">Допитлива дівчина, яка не боїться техніки</p>
                                 </div>
@@ -1429,38 +1429,30 @@
                     return [
                         holidayNote,
                         'У сусідки мама Максима здивовано дивиться на тебе: «Якщо чесно, я трохи здивована. Не очікувала, що хлопець захоче слідкувати за дитиною. Точно впораєшся? Нам головне, щоб ти був із ним з четвертої до сьомої».'
-                    ];
-                },
-                thought: '«Я маю обрати між повноцінним досвідом догляду за дитиною, спробою поєднати обидві справи або зосередженням лише на олімпіаді».',
-                choices: [
-                    {
-                        id: 'A',
-                        text: 'Погодитися доглядати за дитиною весь потрібний час і відмовитися від олімпіади.',
-                        feedback: 'Мама сусідки: «Справді? Тоді ми тобі дуже вдячні! Максим буде радий». Ти відчуваєш хвилювання перед новою відповідальністю, але радий спробувати себе в догляді за дитиною.',
-                        support: +8, pressure: -5, empathy: +6, balance: +6,
-                        setFlags: { danya_ch2_branch: 'babysit' },
-                        nextNode: 'danya_2A_day1_pickup'
-                    },
-                    {
-                        id: 'B',
-                        text: 'Спробувати поєднати догляд за дитиною з додатковими заняттями з фізики.',
-                        feedback: 'Мама сусідки: «Думаю, можна щось придумати, головне, щоб ти все встигав». Ти хвилюєшся, чи вистачить часу на все, але не хочеш втрачати жодну можливість.',
-                        support: +5, pressure: +2, empathy: +5, balance: +5,
-                        setFlags: { danya_ch2_branch: 'combine' },
-                        nextNode: 'danya_2A_day1_pickup'
-                    },
-                    {
-                        id: 'C',
-                        text: 'Відмовитися від догляду за дитиною та зосередитися на підготовці до олімпіади з фізики.',
-                        feedback: 'Мама сусідки: «Розумію. Сподіваюся, ти добре підготуєшся!». Ти відчуваєш полегшення, але трохи сумуєш за втраченою можливістю доглядати дитину.',
-                        support: -3, pressure: +4, empathy: -2, balance: -2,
-                        setFlags: { danya_ch2_branch: 'olympiad' },
-                        nextNode: 'danya_2C_board'
-                    }
-                ]
+                ];
             },
+            thought: '«Я маю обрати: присвятити ці два тижні догляду за Максимом чи відмовитися від догляду заради підготовки до олімпіади з фізики».',
+            choices: [
+                {
+                    id: 'A',
+                    text: 'Погодитися доглядати за дитиною весь потрібний час і відмовитися від олімпіади.',
+                    feedback: 'Мама сусідки: «Справді? Тоді ми тобі дуже вдячні! Максим буде радий». Ти відчуваєш хвилювання перед новою відповідальністю, але радий спробувати себе в догляді за дитиною.',
+                    support: +8, pressure: -5, empathy: +6, balance: +6,
+                    setFlags: { danya_ch2_branch: 'babysit' },
+                    nextNode: 'danya_2A_day1_pickup'
+                },
+                {
+                    id: 'C',
+                    text: 'Відмовитися від догляду за дитиною та зосередитися на підготовці до олімпіади з фізики.',
+                    feedback: 'Мама сусідки: «Розумію. Сподіваюся, ти добре підготуєшся!». Ти відчуваєш полегшення, але трохи сумуєш за втраченою можливістю доглядати дитину.',
+                    support: -3, pressure: +4, empathy: -2, balance: -2,
+                    setFlags: { danya_ch2_branch: 'olympiad' },
+                    nextNode: 'danya_2C_board'
+                }
+            ]
+        },
 
-            danya_2A_day1_pickup: {
+        danya_2A_day1_pickup: {
                 stage: 'Глава 2 • Догляд за Максимом',
                 location: 'Роздягальня дитячого садка • День 1',
                 icon: '🚗',
@@ -2594,24 +2586,24 @@
                         text: 'Продовжити наполягати на технічній частині: «Я розберуся. Мені потрібно лише трохи часу, щоб ознайомитися з деталями».',
                         feedback: 'Ти не відступаєш, берешся за механізм руху й поступово розбираєшся з ним! Ти доводиш, що здібності не залежать від того, що ти дівчина.',
                         support: +9, pressure: -7, empathy: +5, balance: +8,
-                        setFlags: { nika_3_final_role: 'tech_won' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'tech_won', nika_tech_focus: true },
+                        nextNode: 'nika_4_olya'
                     },
                     {
                         id: 'B',
                         text: 'Погодитися розробляти каркас робота.',
                         feedback: 'Ти знаходиш себе в розробці каркаса і отримуєш задоволення від креслень, хоча залишається відчуття, що поступилася через чужі сумніви.',
                         support: +3, pressure: +2, empathy: +3, balance: +2,
-                        setFlags: { nika_3_final_role: 'frame_compromise' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'frame_compromise', nika_arch_focus: true },
+                        nextNode: 'nika_4_olya'
                     },
                     {
                         id: 'C',
                         text: 'Погодитися відповідати за зовнішнє оформлення та презентацію.',
                         feedback: 'Ілля задоволений: «Нарешті домовилися, тут особливих технічних знань не потрібно». Ти відчуваєш прикрість, що здалася під тиском.',
                         support: -7, pressure: +8, empathy: 0, balance: -6,
-                        setFlags: { nika_3_final_role: 'design_yield' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'design_yield', nika_design_focus: true },
+                        nextNode: 'nika_4_olya'
                     }
                 ]
             },
@@ -2633,16 +2625,16 @@
                         text: 'Наполягти на розробці каркаса й не відмовлятися від свого рішення.',
                         feedback: 'Ти робиш креслення й продумуєш розміщення всіх деталей усередині корпусу. Тобі приємно, що ти не відмовилася від власного задуму!',
                         support: +7, pressure: -5, empathy: +5, balance: +6,
-                        setFlags: { nika_3_final_role: 'frame_won' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'frame_won', nika_arch_focus: true },
+                        nextNode: 'nika_4_olya'
                     },
                     {
                         id: 'B',
                         text: 'Погодитися з Іллею та перейти до зовнішнього оформлення.',
                         feedback: 'Ілля кидає: «Я ж казав, це завдання тобі більше підходить». Ти виконуєш дизайн, але шкодуєш, що не відстояла каркас.',
                         support: -6, pressure: +7, empathy: 0, balance: -5,
-                        setFlags: { nika_3_final_role: 'design_yield' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'design_yield', nika_design_focus: true },
+                        nextNode: 'nika_4_olya'
                     }
                 ]
             },
@@ -2665,16 +2657,16 @@
                             text: 'Продовжити відвідувати гурток робототехніки і в наступному проєкті одразу заявити про технічну роль.',
                             feedback: 'Ти вирішуєш не відмовлятися від робототехніки через ставлення Іллі й готуєшся відстоювати себе далі.',
                             support: +4, pressure: -2, empathy: +4, balance: +3,
-                            setFlags: { nika_3_final_role: 'stay_robotics' },
-                            nextNode: null
+                            setFlags: { nika_3_final_role: 'stay_robotics', nika_tech_focus: true },
+                            nextNode: 'nika_4_olya'
                         },
                         {
                             id: 'B',
                             text: 'Залишити гурток робототехніки.',
                             feedback: 'Тобі сумно, що спроба долучитися до технічної роботи завершилася саме так через байдужість команди.',
                             support: -7, pressure: +7, empathy: -2, balance: -6,
-                            setFlags: { nika_3_final_role: 'left_robotics' },
-                            nextNode: null
+                            setFlags: { nika_3_final_role: 'left_robotics', nika_design_focus: true },
+                            nextNode: 'nika_4_olya'
                         }
                     ];
                     if (flags.nika_tried_art1) {
@@ -2683,8 +2675,8 @@
                             text: 'Перейти до гуртка малювання, який ти вже пробувала раніше.',
                             feedback: 'Ти повертаєшся до творчої роботи, де почуваєшся спокійніше, хоча інтерес до техніки нікуди не зник.',
                             support: +1, pressure: +1, empathy: +3, balance: -2,
-                            setFlags: { nika_3_final_role: 'switched_art' },
-                            nextNode: null
+                            setFlags: { nika_3_final_role: 'switched_art', nika_design_focus: true },
+                            nextNode: 'nika_4_olya'
                         });
                     }
                     return list;
@@ -2721,8 +2713,8 @@
                         text: 'Погодитися займатися лише дизайном і малюнками будівель.',
                         feedback: 'Учителька задоволена, але поки інші планують вулицю, ти розумієш, що виконуєш не ту роботу, якої прагнула.',
                         support: -5, pressure: +6, empathy: 0, balance: -4,
-                        setFlags: { nika_3_final_role: 'art_design_only' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'art_design_only', nika_design_focus: true },
+                        nextNode: 'nika_4_olya'
                     }
                 ]
             },
@@ -2744,18 +2736,80 @@
                         text: 'Ще раз наполягти: «Я все ж хотіла б спробувати. Можу почати з простішої частини планування, а потім перейти до складніших завдань».',
                         feedback: 'Учителька погоджується: «Підготуй попередній план, а на наступному занятті обговоримо». Ти доводиш, що можеш успішно планувати складні проєкти!',
                         support: +9, pressure: -6, empathy: +6, balance: +8,
-                        setFlags: { nika_3_final_role: 'art_planning_won' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'art_planning_won', nika_arch_focus: true },
+                        nextNode: 'nika_4_olya'
                     },
                     {
                         id: 'B',
                         text: 'Погодитися з учителькою та перейти до створення ескізів будівель.',
                         feedback: 'Ти сумлінно створюєш ескізи, але шкодуєш, що так швидко відмовилася від планування макета.',
                         support: -4, pressure: +5, empathy: +1, balance: -3,
-                        setFlags: { nika_3_final_role: 'art_design_yield' },
-                        nextNode: null
+                        setFlags: { nika_3_final_role: 'art_design_yield', nika_design_focus: true },
+                        nextNode: 'nika_4_olya'
                     }
                 ]
+            },
+
+            nika_4_olya: {
+                stage: 'Глава 4 • Розмова з подругою Олею',
+                location: 'Затишна кав’ярня після іспитів',
+                icon: '🎓',
+                emotion: 'confident',
+                emotionLabel: 'Вибір спеціальності',
+                title: '«Ну що, Ніко, куди подаватимеш документи?»',
+                text: (flags) => {
+                    const role = flags.nika_3_final_role;
+                    if (role === 'tech_won') {
+                        return [
+                            'Після завершення іспитів ти навідуєшся до подруги Олі. Коли розмова переходить до вступу, ти впевнено кажеш: «Хочу вступати на робототехніку. Особливо подобається розробка конструкцій і те, як можна поєднувати різні технічні рішення в одному проєкті».',
+                            'Оля дивується: «На робототехніку? Там же фізика, програмування, та й майже самі хлопці! Ти не почуватимешся там зайвою? Дизайн тобі ж так добре вдається». Ти відповідаєш: «Я не відмовляюся від малювання, але не хочу обирати професію лише тому, що так легше. Дівчата теж можуть добре розбиратися в техніці».'
+                        ];
+                    }
+                    if (role === 'frame_won' || role === 'frame_compromise' || role === 'art_planning_won') {
+                        return [
+                            'Після завершення іспитів ви з Олею обговорюєте вступ. Ти ділишся: «Найбільше схиляюся до архітектури або інженерного проєктування — мені подобається, що там можна поєднувати креслення, конструкцію й творчість, хоча робототехніка теж досі цікавить».',
+                            'Оля замислюється: «У робототехніці й справді багато фізики й програмування, а в архітектурі є і технічна частина, і макети. Головне, щоб ти сама розуміла, що тобі ближче».'
+                        ];
+                    }
+                    if (role === 'design_yield' || role === 'left_robotics' || role === 'art_design_only' || role === 'art_design_yield' || role === 'switched_art') {
+                        return [
+                            'Після завершення іспитів ти зустрічаєшся з Олею. На запитання про вступ ти зітхаєш: «Думаю подавати документи на графічний дизайн... Робототехніку теж розглядала, але чим більше думаю, тим більше сумніваюся, чи впораюся і чи буде комфортно серед хлопців».',
+                            'Оля киває: «Ну, дизайн тобі справді пасує — ти завжди добре малювала, і там тобі буде спокійніше». Проте всередині ти пам’ятаєш, як цікаво було збирати механізми на виставці.'
+                        ];
+                    }
+                    return [
+                        'Після завершення іспитів ти навідуєшся до подруги Олі. На запитання про вступ ти відповідаєш: «Поки обираю між кількома напрямами — графічним дизайном, архітектурою і робототехнікою».',
+                        'Оля здивовано піднімає брови: «Робототехніку? Там же фізика, купа розрахунків, і хлопців набагато більше. Чому не обрати дизайн, де тобі було б легше?» Ти спокійно відповідаєш: «Обирати професію тільки через те, що так легше, я не хочу».'
+                    ];
+                },
+                thought: '«Іспити позаду. Яку спеціальність я обираю для свого майбутнього?»',
+                choices: (flags) => {
+                    const list = [];
+                    if (flags.nika_3_final_role === 'tech_won' || flags.nika_3_final_role === 'stay_robotics' || flags.nika_arch_focus) {
+                        list.push({
+                            id: 'A',
+                            text: 'Обрати робототехніку та інженерію: «Я хочу створювати механізми й доводити задуми до результату, не озираючись на стереотипи».',
+                            feedback: 'Оля усміхається: «Схоже, ти справді знаєш, чого хочеш. Успіхів тобі в університеті!» Ти відчуваєш упевненість у власному виборі.',
+                            support: +9, pressure: -7, empathy: +7, balance: +8,
+                            nextNode: null
+                        });
+                    }
+                    list.push({
+                        id: 'B',
+                        text: 'Обрати архітектуру та проєктування: «Тут поєднуються інженерні розрахунки, конструкція і творче бачення».',
+                        feedback: 'Оля підтримує: «Архітектура звучить дуже круто, там є і креслення, і простір для ідей». Ви знаходите тепле порозуміння.',
+                        support: +6, pressure: -4, empathy: +8, balance: +5,
+                        nextNode: null
+                    });
+                    list.push({
+                        id: 'C',
+                        text: 'Обрати графічний дизайн: «Піду туди, де все знайомо і нікому не доведеться доводити, що дівчина теж може».',
+                        feedback: 'Оля схвально киває, але ти відчуваєш, що залишила технічну мрію в минулому через сумніви.',
+                        support: -5, pressure: +6, empathy: +2, balance: -5,
+                        nextNode: null
+                    });
+                    return list;
+                }
             }
         };
 
